@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>왜 Mannamplace를 만드는가 / Why Mannamplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf9f7;
+    --surface: #f2f0ec;
+    --border: rgba(0,0,0,0.1);
+    --border-mid: rgba(0,0,0,0.18);
+    --text-primary: #1a1917;
+    --text-secondary: #5a5854;
+    --text-tertiary: #9a9792;
+    --accent: #1a1917;
+    --green-dot: #3B6D11;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --surface: #1f1e1c;
+      --border: rgba(255,255,255,0.1);
+      --border-mid: rgba(255,255,255,0.18);
+      --text-primary: #f0ede8;
+      --text-secondary: #a8a49e;
+      --text-tertiary: #6a6760;
+      --accent: #f0ede8;
+      --green-dot: #97C459;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  /* ── top badge ── */
+  .lang-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    border: 0.5px solid var(--border-mid);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── hero ── */
+  .hero {
+    border-left: 2.5px solid var(--text-primary);
+    padding-left: 1.25rem;
+    margin-bottom: 4rem;
+  }
+
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+
+  .hero-main {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+
+  /* ── sections ── */
+  .section { margin-bottom: 3rem; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 1.25rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 0.5px;
+    background: var(--text-tertiary);
+  }
+
+  .divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 3rem 0;
+  }
+
+  /* ── bilingual block ── */
+  .bilingual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .bi-kr {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    line-height: 2;
+    color: var(--text-primary);
+  }
+
+  .bi-en {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 14.5px;
+    line-height: 2;
+    color: var(--text-secondary);
+  }
+
+  /* ── vision block ── */
+  .vision-block {
+    border: 0.5px solid var(--border-mid);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    background: var(--surface);
+  }
+
+  .vision-en {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+
+  .vision-kr {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  /* ── status pills ── */
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.25rem;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 0.5px solid var(--border-mid);
+    color: var(--text-secondary);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green-dot);
+    flex-shrink: 0;
+  }
+
+  /* ── services grid ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+
+  .service-card {
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    background: var(--bg);
+    transition: border-color 0.2s;
+  }
+
+  .service-card:hover { border-color: var(--border-mid); }
+
+  .svc-icon {
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    display: block;
+    line-height: 1;
+  }
+
+  .svc-en {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+  }
+
+  .svc-kr {
+    font-size: 11px;
+    color: var(--text-tertiary);
+  }
+
+  /* ── contact ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+
+  .contact-card {
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--text-primary);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--border-mid);
+    background: var(--surface);
+  }
+
+  .contact-icon {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 3px;
+  }
+
+  .contact-value {
+    font-size: 13px;
+    font-weight: 500;
+    word-break: break-all;
+  }
+
+  .contact-note {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* ── footer ── */
+  .footer {
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    text-align: center;
+    margin-top: 4rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── responsive ── */
+  @media (max-width: 560px) {
+    .page { padding: 3rem 1.25rem 5rem; }
+    .bilingual { grid-template-columns: 1fr; gap: 1rem; }
+    .hero-main { font-size: 20px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
+<!-- Tabler icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+</head>
+<body>
+<main class="page">
+
+  <div class="lang-badge">한국어 &nbsp;·&nbsp; English</div>
+
+  <!-- hero -->
+  <div class="hero">
+    <p class="hero-sub">A 17-year-old building the internet's missing public square — with AI</p>
+    <h1 class="hero-main">만 17세 학생이 AI와 함께 개발 중인<br>글로벌 공론장</h1>
+  </div>
+
+  <!-- 01 origin -->
+  <div class="section">
+    <div class="section-label">01 &nbsp;·&nbsp; 시작 / origin</div>
+    <div class="bilingual">
+      <p class="bi-kr">올해 초, 학교 IT 선생님의 소개로 AI의 세계를 처음 접했습니다. 그 순간부터 "기술로 세상을 바꿀 수 있겠다"는 생각이 멈추지 않았습니다.</p>
+      <p class="bi-en">This year, my IT teacher introduced me to the world of AI. From that moment, one thought wouldn't leave me: technology can genuinely change the world.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 02 problem -->
+  <div class="section">
+    <div class="section-label">02 &nbsp;·&nbsp; 문제 / the problem</div>
+    <div class="bilingual">
+      <p class="bi-kr">인터넷은 전 세계 사람들을 연결했습니다. 그러나 동시에 갈등도 증폭시켰습니다. 우리에게는 건강한 대화가 가능한 공론장이 없습니다.</p>
+      <p class="bi-en">The internet connected us all — but also amplified our divisions. We're missing a space where real, constructive conversation can happen across borders and languages.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 03 vision -->
+  <div class="section">
+    <div class="section-label">03 &nbsp;·&nbsp; 비전 / vision</div>
+    <div class="vision-block">
+      <p class="vision-en">"Turning conflict into constructive dialogue."</p>
+      <p class="vision-kr">갈등을 건설적 대화로 바꾸는 플랫폼 —<br>혐오가 없거나 적은, 다언어 기반의 글로벌 공론장</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 04 status -->
+  <div class="section">
+    <div class="section-label">04 &nbsp;·&nbsp; 현황 / status</div>
+    <div class="bilingual">
+      <p class="bi-kr">현재 웹사이트를 직접 개발하고 있습니다. AI 바이브코딩을 활용해 아이디어를 빠르게 구현하고 있습니다.</p>
+      <p class="bi-en">Currently building the website myself, using AI-assisted coding to prototype and iterate quickly toward a working product.</p>
+    </div>
+    <div class="status-row">
+      <span class="status-pill"><span class="dot"></span>웹사이트 개발 진행 중</span>
+      <span class="status-pill"><span class="dot"></span>AI 바이브코딩 활용</span>
+      <span class="status-pill"><span class="dot"></span>직접 개발 중</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 05 services -->
+  <div class="section">
+    <div class="section-label">05 &nbsp;·&nbsp; 서비스 구상 / services</div>
+    <div class="bilingual">
+      <p class="bi-kr">커뮤니티에서 시작해 금융, 미디어, 커머스까지 — 하나의 계정으로 연결되는 생태계를 구상 중입니다.</p>
+      <p class="bi-en">From community to finance, media to commerce — one ecosystem, one account, one connected world.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="svc-icon"><i class="ti ti-messages" aria-hidden="true"></i></span>
+        <div class="svc-en">Mannamplace Core</div>
+        <div class="svc-kr">다언어 커뮤니티</div>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon"><i class="ti ti-search" aria-hidden="true"></i></span>
+        <div class="svc-en">Mannamplace Search</div>
+        <div class="svc-kr">포털 &amp; 검색</div>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon"><i class="ti ti-credit-card" aria-hidden="true"></i></span>
+        <div class="svc-en">Mannamplace Finance</div>
+        <div class="svc-kr">결제 &amp; 금융</div>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon"><i class="ti ti-video" aria-hidden="true"></i></span>
+        <div class="svc-en">Media &amp; Entertainment</div>
+        <div class="svc-kr">영상 / 음악 / 웹툰</div>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon"><i class="ti ti-shopping-cart" aria-hidden="true"></i></span>
+        <div class="svc-en">Mannamplace Market</div>
+        <div class="svc-kr">e커머스</div>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></span>
+        <div class="svc-en">Mannamplace Move</div>
+        <div class="svc-kr">지도 &amp; 모빌리티</div>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon"><i class="ti ti-robot" aria-hidden="true"></i></span>
+        <div class="svc-en">Mannamplace AI</div>
+        <div class="svc-kr">AI &amp; R&amp;D</div>
+      </div>
+      <div class="service-card">
+        <span class="svc-icon"><i class="ti ti-star" aria-hidden="true"></i></span>
+        <div class="svc-en">Mannamplace Cistan</div>
+        <div class="svc-kr">팬 플랫폼</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 06 contact -->
+  <div class="section">
+    <div class="section-label">06 &nbsp;·&nbsp; 연락처 / contact</div>
+    <div class="bilingual">
+      <p class="bi-kr">아이디어, 협업 제안, 응원 모두 환영합니다. 편하게 연락주세요.</p>
+      <p class="bi-en">Ideas, collaboration proposals, and words of encouragement are all welcome.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:bigbright0210@gmail.com">
+        <i class="ti ti-mail contact-icon" aria-hidden="true"></i>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">bigbright0210@gmail.com</div>
+          <div class="contact-note">"세상을 크게 밝히고 싶다"</div>
+        </div>
+      </a>
+      <a class="contact-card" href="tel:+821047862906">
+        <i class="ti ti-phone contact-icon" aria-hidden="true"></i>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+82 10-4786-2906</div>
+          <div class="contact-note">KakaoTalk available</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 Mannamplace &nbsp;·&nbsp; Built with AI, designed by hand</div>
+
+</main>
+</body>
+</html>
